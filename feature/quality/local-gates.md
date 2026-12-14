@@ -84,7 +84,7 @@ sh scripts/gates.sh fast
 
 - **Budget:** Sekunden — **unter fünfzehn Sekunden** auf diesem Host (gemessen 2026-10-20: **11 s** für den damaligen Stand mit neun Checks; die aktuelle Laufzeit mit `fast-10` wurde nicht neu gemessen. Die Angabe war „unter zehn Sekunden“, bis Welle 2 den neunten Check `fast-9` hinzufügte ✓).
 - **Bedarf:** kein Server, keine Datenbank, kein Netz und kein Adapter.
-  `ratchet` v0.5.0 muss lokal installiert sein (CI installiert die gepinnte
+  `ratchet` v0.8.0 muss lokal installiert sein (CI installiert die gepinnte
   Version vor `gates.sh fast`); zusätzlich laufen `cargo fmt` (rustfmt,
   **kein** Compile) und neun POSIX-Shell-Gates.
 - **Deckt ab:** Formatierung des gesamten Workspace; die vier Textschranken

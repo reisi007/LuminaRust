@@ -1,5 +1,10 @@
 # LuminaRust — Gestaffelte Batch-Ausführung
 
+**Verbindliche Leseroute:** Dieses Runbook **muss** gelesen werden, bevor
+gestaffelte Batches geplant oder dispatched werden (`AGENTS.md` §
+„Verbindliche Leserouten" verweist hierher). Die Prioritätsstände unten sind
+datierte Snapshots dieses Runbooks, keine Dauerregeln in `AGENTS.md`.
+
 Strategie: gestaffelte Batches (Abhängigkeitsreihenfolge), innerhalb einer Stufe
 parallel pro Crate. Jeder Subagent liest vorher `AGENTS.md`, `feature/README.md`
 und das betroffene Feature-Dokument, implementiert nur die echten Lücken, baut
@@ -35,7 +40,10 @@ Voraussetzung für CLI/Desktop. Crate-isoliert, parallel:
 
 ## Stufe 5 — Web/WASM (Post-MVP, kompatibel)
 - **S5-wasm**: `lumina-raw` Feature `wasm-js` via `libraw-wasm`, GUI-Trunk-Pfad
-  (F-069..F-071). Erst nach Stufe 3, nur bei freigegebenem Web-Scope.
+  (F-069..F-071). **Historischer, ersatzlos gestrichener Scope**: Web/WASM
+  wurde am 2026-09-04 gestrichen (`feature/README.md`, § „Leitbild“); diese
+  Stufe ist nicht geplant und darf nicht umgesetzt werden. Historisch galt:
+  erst nach Stufe 3 und nur bei freigegebenem Web-Scope.
 
 ## Verifikation
 Jede Stufe wird durch einen unabhängigen Verifizierungs-Agenten (Build+Test+

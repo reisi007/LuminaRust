@@ -1,7 +1,7 @@
 # SOLL — 1000-line Rust source ceiling (RATCHET-CLI-1K-MIGRATION-99)
 
 **Feature-ID:** `RATCHET-CLI-1K-MIGRATION-99` · **Status:** enforced by Ratchet
-v0.5.0 (`ratchet.config.json`, `ratchet.baseline.json`) and the focused
+v0.8.0 (`ratchet.config.json`, `ratchet.baseline.json`) and the focused
 validator `scripts/check_ratchet_exceptions.py`.
 
 The 1000-line maximum is an owner-mandated ceiling, not a measured target.
@@ -74,7 +74,7 @@ the 1000-line rule does not replace the 500-line growth rule.
 
 ## 6. Gate and focused validation
 
-`sh scripts/check_file_ceiling.sh` checks Ratchet v0.5.0, validates active
+`sh scripts/check_file_ceiling.sh` checks Ratchet v0.8.0, validates active
 exact exceptions, runs `scripts/test_ratchet_file_ceiling.py`, and executes
 Ratchet rule `rust-file-line-ceiling` against the effective source-only config.
 The focused tests cover generated files below `target/`, source files named
