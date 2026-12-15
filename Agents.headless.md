@@ -8,6 +8,12 @@ genutzter Build-Host. Ergänzt `AGENTS.md` (Arbeitsregeln) und `DoD.md`
 **Für wen diese Datei gilt:** jeden Build- oder Verifikations-Agenten auf so
 einer Maschine. Die globale `AGENTS.md` verweist für LuminaRust hierher.
 
+**Verbindliche Leseroute:** Vor jeder Umsetzung oder Verifikation auf einer
+headless Maschine (kein Display, kein wgpu-Adapter, geteilter Build-Host)
+**muss** diese Datei gelesen werden; `AGENTS.md` § „Verbindliche Leserouten"
+verweist hierher. Für die Integration headless gelieferter Features in die GUI
+gilt zusätzlich `docs/agent-headless-integration.md`.
+
 ---
 
 ## 1. Grundsatz: keine GPU-Parität ist kein Grund, nicht zu implementieren

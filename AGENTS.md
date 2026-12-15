@@ -15,9 +15,25 @@ Entscheidungen, Begründungen, Messwerte und Historie gehören nicht hierher,
 sondern in `feature/`/`docs/` bzw. die Projekt-Doku; offene Punkte nach
 `Agents.todo.md`; Erledigtes in die Git-Historie.
 
+## Verbindliche Leserouten (On-Demand)
+
+Diese Datei bleibt die immer geladene Regelmenge. Alles Folgende ist kein
+Ersatz, sondern **muss vor dem genannten Auslöser gelesen werden**:
+
+| Auslöser | Pflichtlektüre vor Arbeitsbeginn |
+| --- | --- |
+| Arbeit oder Verifikation auf einer Maschine ohne Display/GPU-Adapter (geteilter Build-Host) | [`Agents.headless.md`](Agents.headless.md) — Fehlerklassen, RAM/Parallelität, Umgebungsresets, Berichtspflicht |
+| Integration eines headless gelieferten Features in `lumina-gui`/kittest, dessen Abnahme oder **jeder manuelle GUI-Start** (einschließlich R5-LOG-1) | [`docs/agent-headless-integration.md`](docs/agent-headless-integration.md) |
+| Implementierung eines Features | `feature/README.md` und das betroffene Feature-Dokument — bei Konflikt zuerst aktualisieren (§ „Verbindlicher Arbeitsablauf") |
+| Verifikation / Fertigmeldung | [`DoD.md`](DoD.md) (normativ, vollständig) |
+| Lokale Gate-Stufen, Tier-Tabelle, Lücken zwischen den Stufen | `sh scripts/gates.sh list` (Quelle der Wahrheit) und `feature/quality/local-gates.md` |
+| Planung/Ausführung gestaffelter Batches | [`Agents.batches.md`](Agents.batches.md) (datierter historischer Snapshot; kein aktueller Releaseplan) |
+| Vorrücken des Skills-Cursors | [`AGENTS.skills.md`](AGENTS.skills.md) § „Fortschreiben" (diese Datei ist die lokale Ablage der Mess-/Historienbelege, kein Dauer-Lesestoff) |
+
 ## Inhaltsverzeichnis
 
 - [Nur Regeln, keine Entscheidungen](#nur-regeln-keine-entscheidungen)
+- [Verbindliche Leserouten (On-Demand)](#verbindliche-leserouten-on-demand)
 - [Produktprinzipien](#produktprinzipien)
 - [Persistenz und Sidecars](#persistenz-und-sidecars)
 - [Architekturgrenzen](#architekturgrenzen)
@@ -50,8 +66,7 @@ Datei. Diese Datei hält daraus nur die Regeln, die für jede Arbeit gelten:
 
 - Das Sidecar ist die primäre und vollständige Quelle für Lumina-Bearbeitungen.
 - Die empfohlene Datei liegt direkt neben dem Original und heißt
-  `<original-dateiname>.lumina.json`, zum Beispiel
-  `IMG_0001.ARW.lumina.json`.
+  `<original-dateiname>.lumina.json`, zum Beispiel `IMG_0001.ARW.lumina.json`.
 - Das Original bleibt unverändert und kann ohne Sidecar weiterhin als RAW-Datei
   gelesen werden.
 - Eine zentrale Datenbank ist nicht erforderlich, damit Bearbeitungen korrekt
@@ -158,7 +173,7 @@ Er:
   das betroffene Feature-Dokument;
 - zerlegt Arbeit in kleine, unabhängig prüfbare Aufgaben und delegiert sie an
   passende Subagenten;
-- verhindert parallele Änderungen an gemeinsam genutzten APIs und Schemas (siehe
+- verhindert parallele Änderungen an gemeinsamen APIs und Schemas (siehe
   „Parallele Delegation und Konfliktvermeidung");
 - übernimmt eine Aufgabe erst nach bestandener Verifizierung und aktualisiert
   danach Plan und Feature-Dokument.
@@ -181,9 +196,9 @@ Er:
   wird nie über Runden oder Aufgaben hinweg fortgesetzt. Einzige Ausnahme: eine
   **Fix-Runde in derselben Aufgabe**, deren zu korrigierende Runde die
   Session selbst implementiert hat — und auch dann entscheidet der
-  Orchestrator bewusst. Der Grund: ein
-  fortgesetzter Kontext trägt die Defekte der Runde in die nächste, wächst mit
-  jeder Runde und macht aus der unabhängigen Prüfung eine Mitprüfung.
+  Orchestrator bewusst. Der Grund: ein fortgesetzter Kontext trägt die Defekte
+  der Runde in die nächste, wächst mit jeder Runde und macht aus der
+  unabhängigen Prüfung eine Mitprüfung.
 - **Kein Commit durch Subagenten.** Implementierungs-Agenten committen nicht;
   der Build-Agent committet (wie und wann: Skill `build-verify`).
 
@@ -214,15 +229,16 @@ repo-spezifische Teil. Er:
   und das betroffene Feature-Dokument (Diff gegen den Auftrag), fachliche
   Korrektheit, Invarianten, Blast Radius, Fehlerfälle,
   Rückwärtskompatibilität und Persistenzfolgen — und übernimmt gemeldete
-  Gate-Ergebnisse **mit zitierter Ausgabe**; die mechanischen Gates
-  (u. a. `cargo fmt`, Clippy, Tests, Builds) führt der Implementierer bzw.
+  Gate-Ergebnisse **mit zitierter Ausgabe**; die mechanischen Gates (u. a.
+  `cargo fmt`, Clippy, Tests, Builds) führt der Implementierer bzw.
   Orchestrator aus. Vier Ausnahmen, in denen der Verifizierer selbst läuft
-  (Skill `build-verify`, `references/verifier-prompt.md`): kein CI für dieses
-  Repo oder Artefakt (bzw. der Stand wird nie gepusht); die Änderung berührt
-  die Gates selbst (Tests, Konfiguration von Lint/Format — ein „grün" wäre
-  zirkulär); der Bericht deckt die geänderte Fläche nicht ab (dann wenigstens
-  die relevante Teilmenge); es ist **keine Ausgabe zitiert** — dann fordert er
-  die Ausgabe nach, statt sie zu ersetzen (eine Behauptung ist kein Beleg);
+  (Skill `build-verify`, `references/verifier-prompt.md`): (1) kein CI für
+  dieses Repo oder Artefakt (bzw. der Stand wird nie gepusht); (2) die Änderung
+  berührt die Gates selbst (Tests, Konfiguration von Lint/Format — ein „grün"
+  wäre zirkulär); (3) der Bericht deckt die geänderte Fläche nicht ab (dann
+  wenigstens die relevante Teilmenge); (4) es ist **keine Ausgabe zitiert** —
+  dann fordert er die Ausgabe nach, statt sie zu ersetzen (eine Behauptung ist
+  kein Beleg);
 - prüft ausdrücklich, ob die Tests die neue Funktion tatsächlich abdecken;
 - prüft die Dateigrößen-Regel (Anti-Gaming) **am Diff**: neue Logik in
   neuen/kohärenten Dateien, kein Wachstum in >500-Zeilen-Dateien, keine
@@ -295,10 +311,10 @@ repo-spezifische Teil. Er:
 ## Verbindlicher Arbeitsablauf
 
 **Auf headless Maschinen (kein Display, kein GPU-Adapter, geteilter Build-Host)
-gilt zusätzlich [`Agents.headless.md`](Agents.headless.md).** Dort stehen die
-Regeln zum Umgang mit einem fehlenden Adapter, die zwei Fehlerklassen dieser
-Umgebung und der reproduzierbare Verifikationslauf
-(`target/verify_cpu_tasks.sh`).
+gilt zusätzlich [`Agents.headless.md`](Agents.headless.md)** — Pflichtlektüre
+vor jeder Arbeit dort (siehe „Verbindliche Leserouten"). Dort stehen die Regeln
+zum Umgang mit einem fehlenden Adapter, die zwei Fehlerklassen dieser Umgebung
+und der reproduzierbare Verifikationslauf (`target/verify_cpu_tasks.sh`).
 
 - **Entscheidungen mit Wahlmöglichkeiten vorher als Frage stellen** (siehe
   Abschnitt „Entscheidungen an den Projekteigentümer") und die getroffene
@@ -376,11 +392,11 @@ Prüfungen zu verwenden:
   Golden/PSNR/Histogram (byte-identisch/PSNR, kein stiller Fallback), kein
   manueller Test als einzige Absicherung. `cargo test -p lumina-gui` läuft ohne
   GPU grün.
-- **Manuelle Akzeptanz-Runs (R5-LOG-1):** Jeder manuelle GUI-Run startet mit
-  `RUST_LOG=trace` (Trace-Timings für Switch/Drag/Warmup sind sonst unsichtbar),
-  genau EINER App-Instanz, Log-Redirect in
-  `/tmp/lumina_manual_<datum>.log`. Der User steuert die GUI nach Fahrplan, der
-  Build-Agent verwaltet und analysiert den Log.
+- **Manuelle Akzeptanz-Runs (R5-LOG-1):** `RUST_LOG=trace`, genau EINER
+  App-Instanz, Log in `/tmp/lumina_manual_<datum>.log`; User steuert die GUI
+  nach Fahrplan, Build-Agent verwaltet/analysiert den Log. Ablauf:
+  [`docs/agent-headless-integration.md`](docs/agent-headless-integration.md)
+  § „Manuelle Akzeptanz-Runs (R5-LOG-1)".
 - native Build-/Smoke-Tests (kein Browser-Build)
 - Tests für fehlende Modelle, fehlende Maskenartefakte und veränderte Quellen
 - Performance-Methodik gemäß `feature/quality/performance-benchmarks.md`
@@ -405,54 +421,16 @@ Modell-Download oder externen Netzwerkzugriff abhängen.
 
 ### Integration headless gelieferter Features
 
-**Arbeitsteilung:** Ein anderer Agent entwickelt Features **headless** — also
-Schema, `lumina-core`, `lumina-cli`, `lumina-sidecar` — **ohne** GUI und
-**ohne** kittest. Der Build-Agent **integriert** sie danach in `lumina-gui` und
-in die kittest-Abdeckung.
-
-**Grenze der GUI-Testbarkeit:** Der GUI-Pfad ist **ausschließlich headless**
-prüfbar — `egui Context` + `LuminaApp` im tempdir, ergänzt um `egui_kittest`
-mit wgpu-Adapter. Es gibt **keinen** echten Fenster-/Interaktions-Test.
-**Keine Abnahmekriterien formulieren, die ein real gerendertes Fenster, echte
-Maus-/Zeigerereignisse, DPI- oder Multi-Monitor-Verhalten oder einen sichtbaren
-GUI-Lauf durch einen Menschen voraussetzen.** Ist ein Feature nur so prüfbar,
-ist das eine **laut benannte Lücke** mit Hardware-Gate — kein Anlass, die
-Abnahme zu beschönigen oder den Test als „manuell geprüft" zu verbuchen. Die
-kittest-Goldens laufen headless über den wgpu-Adapter und sind ein **lokales**
-macOS-Gate; in CI werden sie **nie** verifiziert. Der **einzige** Weg zu einem
-real gestarteten Prozess ist der manuelle Akzeptanz-Run nach R5-LOG-1 — eine
-User-Aktion, die **nicht** durch einen headless Test ersetzt wird.
-
-Pro geliefertem Headless-Feature prüft und ergänzt der Build-Agent:
-
-1. **GUI-Verdrahtung.** Für jede neue Fähigkeit muss ein `draw_*`-Pfad
-   existieren, der vom tatsächlichen UI-Panel aufgerufen wird; ein Modul mit
-   Tests ohne `draw_`-Aufruf ist **nicht integriert**.
-2. **Interaktive Bedienung.** Regler, Kurvengraphen, Picker und Buttons müssen
-   **anklickbar** sein und ihren Wert tatsächlich in das Rezept schreiben —
-   nicht nur paintbar. Für jede sichtbare Funktion ein klickbarer headless Test.
-3. **kittest-Goldens.** Jede neue sichtbare Editor-Fläche braucht einen Golden
-   im passenden Ziel (`kittest_snapshots` oder ein neues, feature-spezifisches
-   `tests/kittest_*.rs`).
-4. **Fixture-Klasse.** Neue Goldens brauchen eine echte Quelle. `R1` = echtes
-   RAW/echte Bilddaten, `S1` = Layout-Sentinel, `S2` = Smoke-Raster
-   (`feature/quality/golden-fixtures.md`). Ein Golden, das einen Decode-Fehler
-   als Soll-Zustand festschreibt, ist **kein** Render-Nachweis — die
-   Klassenabgrenzung ist in `golden-fixtures.md` Regel 5 verbindlich.
-5. **Aktions-Audit.** Jede neue `GuiAction`-Variante oder Enum-Variante erzwingt
-   den `ALL_GUI_ACTIONS`-Audit.
-6. **SOLL-Zuordnung.** Das headless gelieferte SOLL-Dokument ist zu lesen und um
-   den GUI-/kittest-Stand zu ergänzen; fehlt der GUI-Teil im SOLL, ist er **vor**
-   dem Code zu schreiben.
-7. **Ratchet.** Neue GUI-Module bleiben ≤ 500 Zeilen; wächst
-   `lumina-gui/src/lib.rs`, ist echte Extraktion Pflicht und die Baseline danach
-   zu senken.
-
-**Abnahme einer Integration:** `cargo test -p lumina-gui --all-targets` grün,
-jede neue Fläche hat einen klickbaren headless Test **und** einen Golden, der
-`ALL_GUI_ACTIONS`-Audit ist grün, `sh scripts/check_file_sizes.sh` grün ohne neue
-Baseline-Einträge, fmt/Clippy clean, und das Feature-Dokument nennt den GUI- und
-kittest-Stand ausdrücklich.
+**Pflichtlektüre vor Integration/Abnahme:**
+[`docs/agent-headless-integration.md`](docs/agent-headless-integration.md)
+(Checkliste und Abnahmekriterien stehen dort). Unverändert gilt: Der GUI-Pfad
+ist **ausschließlich headless** prüfbar (`egui Context` + `LuminaApp` im
+tempdir, `egui_kittest` mit wgpu-Adapter); **keine** Abnahmekriterien, die ein
+real gerendertes Fenster, echte Maus-/Zeigerereignisse, DPI-/Multi-Monitor-
+Verhalten oder einen sichtbaren GUI-Lauf durch einen Menschen voraussetzen —
+ein nur so prüfbares Feature ist eine **laut benannte Lücke** mit
+Hardware-Gate. kittest-Goldens sind ein **lokales** macOS-Gate, in CI **nie**
+verifiziert; einziger Weg zu einem real gestarteten Prozess ist R5-LOG-1.
 
 ### Golden-SOLL
 
@@ -522,8 +500,15 @@ kittest-Stand ausdrücklich.
 
 ## Definition of Done
 
-Normativ und vollständig: [`DoD.md`](DoD.md). Zusammengefasst ist eine Änderung
-erst fertig, wenn:
+Normativ und vollständig: [`DoD.md`](DoD.md) — **vor jeder Fertigmeldung zu
+lesen**. Eine Änderung ist erst fertig, wenn die dortigen Regeln erfüllt sind
+(insbesondere: BESTANDEN-Checkliste §7 mit Belegen — End-to-End-Kette,
+zeitbasierte Pfade, Klassen-Vollständigkeit, Log-Level, Spez→Test-Mapping,
+Gates; Abdeckungs-/Ursachenaussagen mutationsbewiesen am Produktionspfad oder
+ausdrücklich als ungeprüft gekennzeichnet, §9; kein Test stützt eine Aussage,
+die er nicht falsch machen kann, §10; behobener Defekt vorher rot reproduziert,
+§11; CI auf dem gelieferten Stand nachweislich gelaufen oder Restrisiko
+ausdrücklich benannt, §12) **und** hier:
 
 - die SOLL-Anforderung eindeutig erfüllt oder bewusst angepasst ist;
 - die betroffenen Datenformate versioniert und migriert werden können;
@@ -538,22 +523,7 @@ erst fertig, wenn:
 - ein GUI-Feature nur als fertig gilt, wenn ein automatischer headless GUI-Test
   (egui Context + LuminaApp, tempdir; visuelle Änderungen zusätzlich via kittest
   Golden/PSNR/Histogram, byte-identisch/PSNR, kein stiller Fallback) vorliegt und
-  `cargo test -p lumina-gui` ohne GPU grün ist;
-- der Verifizierungsbericht die BESTANDEN-Checkliste aus [`DoD.md`](DoD.md) §7
-  vollständig mit Belegen beantwortet (End-to-End-Kette, zeitbasierte Pfade,
-  Klassen-Vollständigkeit, Log-Level, Spez→Test-Mapping, Gates);
-- jede **Abdeckungs- oder Ursachenaussage** entweder mutationsbewiesen am
-  Produktionspfad oder ausdrücklich als ungeprüft gekennzeichnet ist
-  ([`DoD.md`](DoD.md) §9); eine Aussage, die eine Messung widerlegt hat, wurde an
-  ihrer Fundstelle zurückgenommen (§9);
-- kein Test eine Aussage stützt, die er nicht falsch machen kann — keine
-  Adress-Identität, keine selbstbezügliche Erwartung, keine Umgebungs- oder
-  Timing-Annahme ([`DoD.md`](DoD.md) §10);
-- ein behobener Defekt **vorher rot reproduziert** war und ein nicht
-  reproduzierbarer Befund als zurückgenommen gekennzeichnet ist
-  ([`DoD.md`](DoD.md) §11);
-- die CI auf dem gelieferten Stand **nachweislich gelaufen** ist, oder das
-  verbleibende Risiko ausdrücklich benannt wurde ([`DoD.md`](DoD.md) §12).
+  `cargo test -p lumina-gui` ohne GPU grün ist.
 
 ## Dokumentations- und Todo-Regeln
 
@@ -629,5 +599,8 @@ daraus gelesen wird.
 Ein Plan in `docs/plans/` beginnt mit `**Status:** Plan | In Arbeit | Done |
 Empfehlung, nicht implementiert`.
 
-Die kanonischen Agent-Regeln laufen über `ratchet` (Preset `agent-rules`):
-`ratchet check` vor jedem Commit und in der CI.
+Die kanonischen Agent-Regeln laufen über `ratchet` (Preset `agent-rules`),
+gepinnt auf **v0.8.0** von `all-the-rest/ratchet-cli` (Commit
+`dcb6a489d13aa9c7513584caf739deb7d97dcaee`; Quellen:
+`.github/workflows/agent-gates.yml`, `scripts/install_ratchet.sh`,
+`scripts/check_file_ceiling.sh`): `ratchet check` vor jedem Commit und in der CI.
